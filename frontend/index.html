@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐑🐑🐑</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2d5a27">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <h1>🐑 Ветеринарный сервис</h1>
+        </div>
+        <div class="header-right">
+            <div id="onlineStatus" class="status online">🟢 Онлайн</div>
+        </div>
+    </header>
+    <div class="add-button-container">
+        <button id="addTicketBtn" class="btn-add">+ Новая заявка</button>
+    </div>
+    <div class="filters-section">
+        <h3>Фильтры по срочности:</h3>
+        <div class="filter-group">
+            <button data-priority="all" class="filter-btn active">Все</button>
+            <button data-priority="critical" class="filter-btn critical">🔴 Критично</button>
+            <button data-priority="waiting" class="filter-btn waiting">🟡 Терпит</button>
+            <button data-priority="planned" class="filter-btn planned">🟢 Плановое</button>
+        </div>
+        
+        <h3>Фильтры по типу:</h3>
+        <div class="filter-group">
+            <button data-type="all" class="filter-type-btn active">Все</button>
+            <button data-type="treatment" class="filter-type-btn">💊 Лечение</button>
+            <button data-type="shearing" class="filter-type-btn">✂️ Стрижка</button>
+            <button data-type="feed" class="filter-type-btn">🌾 Корм</button>
+        </div>
+    </div>
+    <div id="ticketsContainer" class="tickets-container">
+        <div class="loading">Загрузка заявок...</div>
+    </div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span> <!--это HTML-сущность, которая отображает символ «×».-->
+            <div id="modalBody">
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

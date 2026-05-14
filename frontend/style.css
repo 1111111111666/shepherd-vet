@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    padding-bottom: 30px;
+}
+
+/* ========== ШАПКА ========== */
+.header {
+    background: #1e3a1a ;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status.online {
+    background: #4caf50;
+    color: white;
+}
+
+.status.offline {
+    background: #f44336;
+    color: white;
+}
+
+/* ========== КНОПКА ДОБАВЛЕНИЯ ========== */
+.add-button-container {
+    padding: 15px;
+    text-align: center;
+}
+
+.btn-add {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* ========== ФИЛЬТРЫ ========== */
+.filters-section {
+    background: white;
+    margin: 0 15px 20px 15px;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.filters-section h3 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.filter-btn, .filter-type-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    background: #e0e0e0;
+}
+
+.filter-btn.active, .filter-type-btn.active {
+    background: #2d5a27;
+    color: white;
+}
+.filter-btn.active {
+    background: #2d5a27 !important;
+    color: white !important;
+}
+.filter-btn.critical {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.filter-btn.waiting {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.filter-btn.planned {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* ========== КАРТОЧКИ ЗАЯВОК ========== */
+.tickets-container {
+    margin: 0 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ticket-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+
+.ticket-card {
+    border-left: 5px solid;
+}
+
+.ticket-card.critical {
+    border-left-color: #c62828;
+}
+
+.ticket-card.waiting {
+    border-left-color: #f57c00;
+}
+
+.ticket-card.planned {
+    border-left-color: #2e7d32;
+}
+
+/* Заголовок карточки */
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.priority-badge {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.priority-critical {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.priority-waiting {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.priority-planned {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.type-badge {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 15px;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.ticket-animal {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.ticket-problem {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.ticket-meta {
+    font-size: 0.75rem;
+    color: #999;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-top: 5px;
+}
+
+.ticket-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Развёрнутая карточка (детали) */
+.ticket-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: none;
+}
+
+.ticket-card.expanded .ticket-details {
+    display: block;
+}
+
+.ticket-photo {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* ========== МОДАЛЬНОЕ ОКНО ========== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    border-radius: 20px;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+/* Форма */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.btn-submit {
+    background: #2d5a27;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-submit:hover {
+    background: #1e3a1a;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .ticket-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-group {
+        gap: 5px;
+    }
+    
+    .filter-btn, .filter-type-btn {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
